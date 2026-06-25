@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kendrick's Personal Profile</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#800000,#b22222,#ff7f7f);
+color:white;
+overflow-x:hidden;
+}
+
+
+/* ================= MENU ================= */
+
+.menu{
+position:fixed;
+top:15px;
+left:20px;
+font-size:40px;
+color:#ffd700;
+cursor:pointer;
+z-index:3000;
+}
+
+.sidebar{
+position:fixed;
+left:-260px;
+top:0;
+width:240px;
+height:100%;
+background:#550000;
+padding-top:80px;
+transition:0.3s;
+z-index:4000;
+}
+
+.sidebar.active{left:0;}
+
+.sidebar button{
+display:block;
+width:85%;
+margin:20px auto;
+padding:15px;
+border:none;
+border-radius:10px;
+background:#ffd700;
+color:maroon;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* ================= CONTENT ================= */
+
+.container{
+width:80%;
+max-width:850px;
+margin:80px auto;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(8px);
+padding:30px;
+border-radius:20px;
+text-align:center;
+position:relative;
+z-index:2;
+}
+
+.section{display:none;}
+.section.active{display:block;}
+
+h1{
+color:#ffd700;
+text-shadow:2px 2px 5px black;
+}
+
+h2{color:#ffeb99;}
+
+.profile-pic{
+width:220px;
+height:220px;
+border-radius:50%;
+border:5px solid gold;
+object-fit:cover;
+box-shadow:0 0 20px gold;
+}
+
+/* ================= STORY ================= */
+
+.story-wrapper{
+position:relative;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.story-img{
+width:100%;
+max-width:700px;
+border-radius:15px;
+border:5px solid gold;
+box-shadow:0 0 20px rgba(255,215,0,0.8);
+}
+
+.story-reflection{
+width:100%;
+max-width:700px;
+border-radius:15px;
+border:5px solid gold;
+opacity:0.35;
+transform:scaleY(-1);
+filter:blur(2px);
+margin-top:-8px;
+mask-image:linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+-webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+}
+
+/* STREAM */
+.stream-box{
+margin-top:20px;
+padding:20px;
+background:rgba(255,255,255,0.15);
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+
+.stream-box a{
+display:inline-block;
+margin:8px;
+padding:10px 15px;
+background:#ffd700;
+color:maroon;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.stream-box a:hover{
+transform:scale(1.1);
+box-shadow:0 0 15px gold;
+}
+
+/* FLOATING GIFS */
+@keyframes floatAnime{
+0%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0);}
+}
+
+.float{
+position:fixed;
+animation:floatAnime 4s infinite;
+pointer-events:none;
+}
+
+/* BIG SIDE GIFS FIX */
+.side-gif{
+width:450px;
+bottom:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- MENU -->
+<div class="menu" onclick="toggleMenu()">☰</div>
+
+<div class="sidebar" id="sidebar">
+
+<button onclick="showSection('videos')">🎬 Videos</button>
+<button onclick="showSection('profile')">👤 Profile</button>
+<button onclick="showSection('favorites')">🎮 Favorites</button>
+<button onclick="showSection('story')">📸 Story</button>
+
+</div>
+
+
+<!-- CONTENT -->
+<div class="container">
+<!-- VIDEOS -->
+<div id="videos" class="section active">
+
+<h1>🎬 My Videos</h1>   
+
+
+<div class="stream-box">
+
+<h2>🔥 One Piece Video</h2>
+
+<video controls width="100%" style="max-width:700px;border-radius:15px;border:5px solid gold;box-shadow:0 0 20px gold;">
+<source src="video/onepiece.mp4" type="video/mp4">
+</video>
+
+</div>
+
+
+
+<div class="stream-box">
+
+<h2>🏴‍☠️ Luffy Video</h2>
+
+<video controls width="100%" style="max-width:700px;border-radius:15px;border:5px solid gold;box-shadow:0 0 20px gold;">
+<source src="video/luffy.mp4" type="video/mp4">
+</video>
+
+</div>
+
+
+
+<div class="stream-box">
+
+<h2>⚔️ One Piece Edit</h2>
+
+<video controls width="100%" style="max-width:700px;border-radius:15px;border:5px solid gold;box-shadow:0 0 20px gold;">
+<source src="video/onepiecee.mp4" type="video/mp4">
+</video>
+
+</div>
+
+
+</div>
+<!-- PROFILE -->
+<!-- PROFILE -->
+<div id="profile" class="section">
+
+<h1>🌟 My Personal Profile 🌟</h1>
+
+<img src="photo/kendrick.jpg" class="profile-pic">
+
+<p>Hello! My name is <b>Kendrick Cortez</b>. I am a student who enjoys gaming, anime, music, and streaming.</p>
+
+<h2>👋 About Me</h2>
+
+<p>
+I am a friendly and hardworking student who enjoys my free time playing video games,
+watching anime, eating good food, and getting plenty of sleep. Gaming is one of my
+biggest hobbies, especially competitive games where I can improve my skills and play
+with friends.
+</p>
+
+<p>
+I also enjoy streaming my gameplay and sharing fun moments online. When I am not
+gaming, I like relaxing, listening to music, watching videos, and spending time with
+friends. My goal is to keep improving both in school and in the games that I love.
+</p>
+
+<div class="stream-box">
+
+<h2>📺 My Streaming Platforms</h2>
+
+<p>I stream on TikTok, YouTube, and Twitch.</p>
+
+<a href="https://www.youtube.com/@Kxndrkk/videos" target="_blank">YouTube</a>
+<a href="https://www.tiktok.com/@kxndrkk" target="_blank">TikTok</a>
+<a href="https://www.twitch.tv/kxndrk" target="_blank">Twitch</a>
+
+</div>
+
+</div>
+
+<!-- FAVORITES -->
+<div id="favorites" class="section">
+
+<h1>🎮 My Favorites Video Games</h1>
+
+<h2>Games</h2>
+<ul>
+<li>Valorant</li>
+<li>Rainbow Six Siege</li>
+<li>Mobile Legends</li>
+<li>Counter Strike</li>
+</ul>
+
+<h2>Artists</h2>
+<ul>
+<li>Kendrick Lamar</li>
+<li>Nirvana</li>
+<li>Travis Scott</li>
+<li>beabadoobee</li>
+</ul>
+
+</div>
+
+
+<!-- STORY -->
+<div id="story" class="section">
+
+<h1>📸 My Story Through Pictures</h1>
+
+<div class="story-wrapper">
+
+<img src="  photo/gym.jpg" class="story-img">
+
+
+</div>
+
+<h2>💭 Reflection</h2>
+
+<p>
+Looking at this photo reminds me of many memorable moments during my junior high school years.
+The school gym was more than just a place for activities—it was where my friends and I spent time together,
+shared stories, and created unforgettable memories. Every corner of this place reminds me of the laughter,
+friendships, and experiences that helped shape who I am today.
+</p>
+
+<p>
+This photo teaches me to appreciate the simple moments in life because they often become the memories
+we cherish the most. As I continue my journey through school, I will always remember the good times I had
+in this gym and the people who made those moments special.
+</p>
+
+<p>
+This photo shows our school gym, a place that holds many special memories.
+During my junior high school years, my friends and I often spent our free time here.
+</p>
+
+<p>
+We talked, laughed, and shared stories. Those moments are unforgettable.
+</p>
+
+<h2>🏫 Things Visible in the Photo</h2>
+
+<ul>
+<li>🏫 School Gym</li>
+<li>🎭 Stage Area</li>
+<li>🪑 Benches</li>
+<li>🏗️ Roof Structure</li>
+<li>🌤️ Open Space</li>
+</ul>
+
+</div>
+
+</div>
+
+<script>
+function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+function showSection(id){
+
+    let sections = document.querySelectorAll(".section");
+
+    sections.forEach(section=>{
+        section.style.display="none";
+    });
+
+    document.getElementById(id).style.display="block";
+
+    document.getElementById("sidebar").classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>
